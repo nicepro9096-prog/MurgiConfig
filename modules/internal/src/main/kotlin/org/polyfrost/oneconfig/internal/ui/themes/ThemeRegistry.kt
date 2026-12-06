@@ -34,7 +34,7 @@ object ThemeRegistry {
             UiFonts.follow(selectedTheme?.customSpec)
         }
 
-    private const val DEFAULT_THEME_NAME = "Polyfrosted Dark"
+    private const val DEFAULT_THEME_NAME = "Murgi Dark"
 
     private const val CUSTOM_KEY_PREFIX = "custom:"
 

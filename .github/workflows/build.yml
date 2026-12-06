@@ -174,6 +174,50 @@ jobs:
           path: dist/MurgiConfig-*.jar
           if-no-files-found: error
 
+  release:
+    name: GitHub Release v1.0.1
+
+    needs: [murgi-jars]
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && (github.ref == 'refs/heads/v1' || github.ref == 'refs/heads/main') }}
+
+    runs-on: ubuntu-26.04
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download jars
+        uses: actions/download-artifact@v7
+        with:
+          name: MurgiConfig-jars
+          path: dist
+
+      - name: Publish raw jars to v1.0.1 and latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(dist/MurgiConfig-*.jar)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No MurgiConfig jars found to attach" >&2
+            exit 1
+          fi
+          notes="Murgi Client Config & PvP HUD. Drop the matching MurgiConfig-*.jar into mods/ (raw jar, not a zip)."
+          publish() {
+            local tag="$1"
+            local title="$2"
+            local latest_flag="$3"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "${files[@]}" --clobber
+              gh release edit "$tag" --title "$title" --notes "$notes"
+            else
+              gh release create "$tag" "${files[@]}" --title "$title" --notes "$notes" "$latest_flag"
+            fi
+          }
+          publish "v1.0.1" "Murgi Client Config & PvP HUD v1.0.1" "--latest"
+          publish "latest" "MurgiConfig latest" "--latest=false"
+
   lib-artifacts:
     name: Merge dev artifacts
 
