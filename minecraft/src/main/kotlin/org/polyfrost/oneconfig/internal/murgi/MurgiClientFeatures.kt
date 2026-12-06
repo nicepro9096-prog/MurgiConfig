@@ -1,11 +1,16 @@
 package org.polyfrost.oneconfig.internal.murgi
 
 import com.mojang.blaze3d.platform.InputConstants
+//? if sdl {
+//?} else {
 import net.minecraft.client.Minecraft
+//?}
+//? if < 1.21.10 {
+/*import org.polyfrost.oneconfig.api.platform.v1.Platform
+*///?}
 import org.polyfrost.oneconfig.api.event.v1.eventHandler
 import org.polyfrost.oneconfig.api.event.v1.events.MouseInputEvent
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
-import org.polyfrost.oneconfig.api.platform.v1.Platform
 import org.polyfrost.oneconfig.internal.murgi.hud.ArmorPotionHud
 import org.polyfrost.oneconfig.internal.murgi.hud.CpsHud
 import org.polyfrost.oneconfig.internal.murgi.hud.FpsHud

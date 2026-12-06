@@ -2,6 +2,7 @@ package org.polyfrost.oneconfig.internal.murgi
 
 import net.minecraft.client.Minecraft
 import net.minecraft.world.item.ItemStack
+import org.polyfrost.oneconfig.api.platform.v1.Platform
 
 //? if > 1.8.9 {
 import net.minecraft.network.chat.Component
@@ -14,7 +15,7 @@ internal data class MurgiArmorLine(val label: String, val durability: String, va
 internal data class MurgiPotionLine(val name: String, val time: String)
 
 internal object MurgiWorld {
-    fun fps(): Int = org.polyfrost.oneconfig.api.platform.v1.Platform.compatibility().fps()
+    fun fps(): Int = Platform.compatibility().fps()
 
     fun ping(): Int {
         val mc = Minecraft.getInstance()

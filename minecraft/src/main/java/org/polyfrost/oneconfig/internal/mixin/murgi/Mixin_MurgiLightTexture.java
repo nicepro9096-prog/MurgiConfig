@@ -1,7 +1,9 @@
 package org.polyfrost.oneconfig.internal.mixin.murgi;
 
-//? if > 1.8.9 {
-import com.mojang.blaze3d.platform.NativeImage;
+// LightTexture dropped NativeImage lightPixels after the 1.21.2 GPU lightmap rewrite.
+// Fullbright on current versions is applied via GameRenderer.getNightVisionScale.
+//? if = 1.21.1 {
+/*import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import org.polyfrost.oneconfig.internal.murgi.MurgiClientFeatures;
@@ -23,21 +25,18 @@ public abstract class Mixin_MurgiLightTexture {
         if (this.lightPixels == null || this.lightTexture == null) return;
         for (int y = 0; y < 16; y++) {
             for (int x = 0; x < 16; x++) {
-                //? if >= 1.21.4 {
-                this.lightPixels.setPixel(x, y, 0xFFFFFFFF);
-                //?} else {
-                /*this.lightPixels.setPixelRGBA(x, y, 0xFFFFFFFF);
-                *///?}
+                this.lightPixels.setPixelRGBA(x, y, 0xFFFFFFFF);
             }
         }
         this.lightTexture.upload();
         ci.cancel();
     }
 }
-//?} else {
-/*import net.minecraft.SharedConstants;
+*///?} else {
+import net.minecraft.SharedConstants;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(SharedConstants.class)
-public abstract class Mixin_MurgiLightTexture {}
-*///?}
+public abstract class Mixin_MurgiLightTexture {
+}
+//?}
