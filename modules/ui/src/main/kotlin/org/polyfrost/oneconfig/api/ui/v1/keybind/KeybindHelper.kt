@@ -25,7 +25,7 @@ public class KeybindHelper {
     /**
      * Category heading for this keybind in Minecraft's Controls menu
      *
-     * Defaults to "OneConfig"
+     * Defaults to "MurgiConfig"
      */
     public fun category(category: String): KeybindHelper = apply { this.category = category }
     @ExperimentalOneConfigUiApi

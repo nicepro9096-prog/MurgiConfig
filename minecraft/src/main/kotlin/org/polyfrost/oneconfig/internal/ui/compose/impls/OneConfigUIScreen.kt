@@ -345,8 +345,8 @@ class OneConfigUIScreen @JvmOverloads constructor(
                 shell.session.updateVersionLabel(loaderStr)
             }
         } catch (t: Throwable) {
-            UiErrors.warn("Failed to build the version label for the OneConfig UI", t)
-            shell.session.updateVersionLabel("OneConfig")
+            UiErrors.warn("Failed to build the version label for the MurgiConfig UI", t)
+            shell.session.updateVersionLabel("MurgiConfig")
         }
 
         HudManager.overrideShowInScreens = true

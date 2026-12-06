@@ -44,6 +44,7 @@ object ThemeRegistry {
     )
 
     init {
+        register(MurgiDark)
         register(PolyfrostedDark)
         register(PolyfrostedLight)
         register(PolyGlassDark)
@@ -60,8 +61,8 @@ object ThemeRegistry {
         CustomThemes.loadSpecs()
         CustomThemes.specs.forEach { register(it.toUITheme()) }
 
-        activeTheme = PolyfrostedDark
-        syncNotificationTheme(PolyfrostedDark)
+        activeTheme = MurgiDark
+        syncNotificationTheme(MurgiDark)
         UiFonts.onLoaded = { selectedTheme?.let { syncNotificationTheme(UiFonts.apply(it)) } }
 
         BuiltinVisualizers.register()
