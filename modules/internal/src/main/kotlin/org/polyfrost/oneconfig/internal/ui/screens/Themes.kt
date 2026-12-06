@@ -256,7 +256,8 @@ private fun ThemeCard(family: String, variants: List<UITheme>, modifier: Modifie
 }
 
 private val FamilyCaptions = mapOf(
-    "polyfrosted" to "Frosted panels, the OneConfig look",
+    "murgi" to "Murgi Client dark surfaces with Murgi Red accents",
+    "polyfrosted" to "Frosted panels, the MurgiConfig look",
     "polyglass" to "See-through glass over your game",
     "minecraft" to "Blocky, like the vanilla menus",
 )
@@ -478,7 +479,7 @@ private class SoundThemeOption(
 
 private val SoundThemeOptions = listOf(
     SoundThemeOption(ThemeConfig.SOUND_THEME_MATCH, "match", "Match Theme", "Follows your theme, now %s"),
-    SoundThemeOption(ThemeConfig.SOUND_THEME_ONECONFIG, "oneconfig", "OneConfig", "Soft, modern interface sounds"),
+    SoundThemeOption(ThemeConfig.SOUND_THEME_ONECONFIG, "oneconfig", "MurgiConfig", "Soft, modern interface sounds"),
     SoundThemeOption(ThemeConfig.SOUND_THEME_MINECRAFT, "minecraft", "Minecraft", "Classic Minecraft interface sounds"),
 )
 

@@ -27,7 +27,7 @@ public open class OneConfigKeybind(
     /**
      * Category heading this keybind is grouped under in Minecraft's Controls menu
      *
-     * Falls back to `"OneConfig"` when unset
+     * Falls back to `"MurgiConfig"` when unset
      *
      * Set automatically for config-backed keybinds (from the `@Keybind` category) and may be set
      * via [KeybindHelper.category]

@@ -12,14 +12,14 @@ val minecraftNodes = subprojects.filter { it.parent?.path == ":minecraft" }
 // Sync rather than Copy because node build/dist keeps jars of previously built versions
 tasks.register<Sync>("buildAndCollect") {
     group = "build"
-    description = "Builds every OneConfig Minecraft node and collects the production jars into build/libs."
+    description = "Builds every MurgiConfig Minecraft node and collects the production jars into build/libs."
 
     // task paths rather than task providers so the nodes aren't all configured with the root project
     dependsOn(minecraftNodes.map { "${it.path}:bundleJar" })
 
     // version filter skips stale jars from earlier project versions
     from(minecraftNodes.map { it.layout.buildDirectory.dir("dist") }) {
-        include("*-${rootProject.version}.jar")
+        include("MurgiConfig-*.jar")
     }
     into(layout.buildDirectory.dir("libs"))
 

@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - v1
     paths-ignore:
       - 'README.md'
@@ -61,7 +62,7 @@ jobs:
           build-scan-terms-of-use-url: "https://gradle.com/terms-of-service"
           build-scan-terms-of-use-agree: "yes"
           validate-wrappers: true
-          cache-read-only: ${{ github.ref != 'refs/heads/v1' }}
+          cache-read-only: ${{ github.ref != 'refs/heads/v1' && github.ref != 'refs/heads/main' }}
 
       - &loom-cache
         uses: actions/cache@v6
@@ -136,8 +137,8 @@ jobs:
       - name: Upload mod jar
         uses: actions/upload-artifact@v7
         with:
-          path: minecraft/versions/${{ env.NODE }}/build/dist/*.jar
-          archive: false
+          name: MurgiConfig-${{ env.NODE }}
+          path: minecraft/versions/${{ env.NODE }}/build/dist/MurgiConfig-*.jar
           if-no-files-found: error
 
       - name: Upload Minecraft libs
@@ -149,6 +150,29 @@ jobs:
 
       - name: Check
         run: ./gradlew ":minecraft:$NODE:check"
+
+  murgi-jars:
+    name: Collect MurgiConfig jars
+
+    needs: [minecraft]
+    if: ${{ !cancelled() }}
+
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Download version jars
+        uses: actions/download-artifact@v7
+        with:
+          pattern: MurgiConfig-*
+          path: dist
+          merge-multiple: true
+
+      - name: Upload combined jars
+        uses: actions/upload-artifact@v7
+        with:
+          name: MurgiConfig-jars
+          path: dist/MurgiConfig-*.jar
+          if-no-files-found: error
 
   lib-artifacts:
     name: Merge dev artifacts

@@ -37,7 +37,11 @@ class OneConfigDistributionPlugin : Plugin<Project> {
             dependsOn(extractModJarManifest)
             manifest.from(modJarManifestDir.get().file("META-INF/MANIFEST.MF").asFile)
 
-            archiveBaseName = "OneConfig-${project.name}"
+            val distName = "MurgiConfig-${project.name}"
+            archiveBaseName = distName
+            archiveVersion = ""
+            archiveClassifier = ""
+            archiveFileName = "${distName}.jar"
             destinationDirectory = layout.buildDirectory.dir("dist")
         }
         extensions.getByType<LoomGradleExtensionAPI>().nestJars(bundleJar, configurations.named("bundle"))

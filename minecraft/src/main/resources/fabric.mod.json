@@ -5,16 +5,16 @@
     "oneconfigv1",
     "oneconfigbootstrap"
   ],
-  "name": "OneConfig",
+  "name": "MurgiConfig",
   "version": "${mod_version}",
-  "description": "Access all your mod settings in one place, with a sleek and intuitive interface.",
+  "description": "Murgi Client configuration library — access all your mod settings in one place, with a sleek and intuitive interface.",
   "authors": [
-    "Polyfrost"
+    "Murgi Client"
   ],
   "contact": {
-    "homepage": "https://polyfrost.org",
-    "sources": "https://github.com/Polyfrost/OneConfig",
-    "issues": "https://inv.wtf/polyfrost"
+    "homepage": "https://github.com/nicepro9096-prog/MurgiConfig",
+    "sources": "https://github.com/nicepro9096-prog/MurgiConfig",
+    "issues": "https://github.com/nicepro9096-prog/MurgiConfig/issues"
   },
   "icon": "oneconfig-icon.png",
   "license": "LGPL-3.0",

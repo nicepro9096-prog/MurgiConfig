@@ -80,6 +80,7 @@ import org.polyfrost.oneconfig.api.hud.v1.HudManager
 import org.polyfrost.oneconfig.api.notifications.v1.NotificationsManager
 import org.polyfrost.oneconfig.api.ui.v1.components.NotificationsCenterPanel
 import org.polyfrost.oneconfig.api.ui.v1.components.PlayerHead
+import org.polyfrost.oneconfig.internal.ui.MURGI_WATERMARK
 import org.polyfrost.oneconfig.internal.ui.navigation.inAboutMenu
 import org.polyfrost.oneconfig.internal.ui.navigation.isOn
 import org.polyfrost.oneconfig.internal.ui.navigation.pageRoute
@@ -407,7 +408,7 @@ private fun Account() {
                     val session = LocalShell.current.session
                     Text(session.playerName, color = LocalTheme.current.textColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
-                        session.versionLabel.ifBlank { "OneConfig" },
+                        MURGI_WATERMARK,
                         color = LocalTheme.current.textColorSecondary,
                         fontSize = LocalTheme.current.typography.caption.fontSize,
                         maxLines = 1,

@@ -25,7 +25,7 @@ oneconfig.hudeditor.bg.color.info=These settings control the color of the backgr
 
 oneconfig.hudeditor.component.title=Component settings
 oneconfig.hudeditor.component.info=These settings control the size and alignment of the component.
-oneconfig.hudeditor.component.notimplemented=Unfortunately, this component is not currently supported by the HUD editor.\nIf you are a developer, please contact Polyfrost for more information.
+oneconfig.hudeditor.component.notimplemented=Unfortunately, this component is not currently supported by the HUD editor.\nIf you are a developer, please contact Murgi Client for more information.
 
 oneconfig.hudeditor.color.fill=Fill color
 oneconfig.hudeditor.color.border=Border color
