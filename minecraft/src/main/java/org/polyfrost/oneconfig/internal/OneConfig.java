@@ -89,6 +89,8 @@ import org.polyfrost.oneconfig.internal.ui.navigation.graph.KeybindsGraph;
 import org.polyfrost.oneconfig.internal.ui.search.SearchCorpus;
 import org.polyfrost.oneconfig.internal.ui.sound.ExternalSounds;
 import org.polyfrost.oneconfig.internal.ui.themes.ThemeRegistry;
+import org.polyfrost.oneconfig.internal.murgi.MurgiClientConfig;
+import org.polyfrost.oneconfig.internal.murgi.MurgiClientFeatures;
 import org.polyfrost.oneconfig.test.TestMod_Test;
 
 //? if > 1.8.9 {
@@ -472,6 +474,8 @@ public class OneConfig implements ClientModInitializer {
         registerKeybinds();
         new OneConfigConfig();
         new ThemeConfig();
+        new MurgiClientConfig();
+        MurgiClientFeatures.init();
         registerCommands();
         registerEventHandlers();
         MainMenuFpsSampler.init();

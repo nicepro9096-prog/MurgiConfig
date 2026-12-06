@@ -210,6 +210,11 @@ public class OneConfigMixinInit implements IMixinConfigPlugin {
         //?} elif > 1.8.9
         //mixins.add("keybind.KeyMappingCategoryAccessor");
 
+        mixins.add("murgi.Mixin_MurgiGameRenderer");
+        mixins.add("murgi.Mixin_MurgiLightTexture");
+        mixins.add("murgi.Mixin_MurgiFireOverlay");
+        mixins.add("murgi.Mixin_MurgiZoomScroll");
+
         mixins.add("keybind.Mixin_OneConfigKeybindRebind");
         mixins.add("keybind.Mixin_KeyMappingResetDetect");
         mixins.add("keybind.Mixin_OptionsLoadDetect");

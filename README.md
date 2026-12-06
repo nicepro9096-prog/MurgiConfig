@@ -6,10 +6,12 @@ Players get one screen for every compatible mod's settings. Developers keep the 
 
 ## What players get
 
-- A settings screen with one card per mod, search, and a keybinds page. Right Shift opens it.
+- A settings screen with one card per mod, search, and a keybinds page. Right Shift opens MurgiConfig.
 - A HUD editor for moving, scaling and restyling the HUD elements of your mods.
+- Built-in **Murgi Client** PvP HUDs: FPS, CPS (LMB|RMB), keystrokes (WASD + SPACE + LMB/RMB), ping + XYZ + facing, armor durability and potion timers.
+- PvP toggles on the Murgi Client card: Fullbright, Zoom (`C` + scroll), No Hurt Cam, and Low Fire.
 - Profiles, which each keep a separate copy of your mod settings.
-- Murgi Client theming: dark surfaces `#121216` / `#18181F`, Murgi Red `#E61919`, crisp text `#F2F4F8`.
+- Locked default theme **Murgi Dark**: surfaces `#121216` / `#18181F`, Murgi Red `#E61919`, crisp text `#F2F4F8`.
 
 ## Which versions does it support?
 
@@ -20,7 +22,7 @@ MurgiConfig needs [PolyCompose](https://modrinth.com/mod/polycompose) and Fabric
 
 ## Building
 
-GitHub Actions compiles every supported Minecraft node on push to `main` (and `v1`) and uploads the jars as artifacts named like `MurgiConfig-1.21.11-fabric.jar`.
+GitHub Actions compiles every supported Minecraft node on push to `main` (and `v1`), uploads the jars as artifacts named like `MurgiConfig-1.21.11-fabric.jar`, and publishes those raw jars on GitHub Release `v1.0.1` / `latest` for Murgi99919-Launcher.
 
 To build locally, run the command below with JDK 25 installed. Replace `1.21.11-fabric` with any supported version, such as `1.8.9-ornithe`.
 
